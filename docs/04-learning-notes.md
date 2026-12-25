@@ -81,3 +81,9 @@
 - Lucide React: Icon library for React applications. Icons are imported as components and styled using props and CSS classes.
 - Next.js Route Groups: Parenthesized folders such as (dashboard) organize routes and layouts without affecting URL paths.
 - Shared Layout: Common UI such as navigation and sidebars belongs in a shared layout rather than being repeated on every page.
+
+- **Design Tokens:** Centralized styling variables defined in `:root` inside `src/app/globals.css` (e.g., `--surface`, `--primary`, `--border`) and mapped into Tailwind v4 via `@theme inline` so utilities like `bg-background` and `font-sans` stay consistent across the app.
+- **Route Groups:** Parenthesized folders such as `(dashboard)` in `src/app/(dashboard)/...` that group pages and apply shared shells without adding `dashboard` to the public URL path (e.g., `/jobs/recommended`).
+- **Layouts:** Persistent wrapper UI (`layout.tsx`) that stays mounted across route changes—the root layout loads Geist fonts and global CSS, while `(dashboard)/layout.tsx` wraps pages in `DashboardShell`.
+- **Server Components:** The default Next.js App Router rendering model used for `RootLayout`, `DashboardLayout`, `Sidebar`, `Topbar`, and `RecommendedJobsPage`, keeping client bundles lean until a component needs `"use client"` interactivity.
+- **Component Composition:** Assembling focused, reusable UI pieces—`DashboardShell` composes `Sidebar` and `Topbar` around `{children}` so pages and future job cards plug in without rewriting the shell.

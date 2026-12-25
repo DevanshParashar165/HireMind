@@ -1,5 +1,6 @@
 
 import { Bell, Search } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Topbar() {
   return (
@@ -28,6 +29,7 @@ export default function Topbar() {
           <Bell size={18} />
           <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-indigo-400" />
         </button>
+        <ThemeToggle />
       </div>
     </header>
   );
