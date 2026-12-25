@@ -48,3 +48,36 @@
 - A peer dependency warning does not always mean installation failed.
 - Version compatibility matters when integrating frameworks and plugins.
 - We use ESLint 9 to avoid the reported compatibility conflict.
+
+### Next.js App Router — Initial Concepts
+
+**1. Route convention**
+- `app/page.tsx` defines the UI for a route.
+- `app/layout.tsx` defines the shared layout.
+- `app/globals.css` contains global styles.
+- Folder-based routing is used by the App Router.
+
+**2. Server Components**
+- Components are Server Components by default in the App Router.
+- They are suitable for server-side rendering and data fetching.
+- Add `"use client"` when client-side interactivity is required.
+
+**3. Root Layout**
+- Wraps the application's routes.
+- Contains the root `<html>` and `<body>` elements.
+- The `children` prop renders nested pages and layouts.
+
+**4. Metadata API**
+- Next.js supports static metadata through an exported `metadata` object.
+- Metadata controls page titles, descriptions and SEO information.
+- Nested routes can define their own metadata.
+
+**5. Tailwind CSS**
+- Utility-first CSS framework.
+- Styles are applied directly through class names.
+- Tailwind CSS v4 uses `@import "tailwindcss"` in the global stylesheet.
+
+
+- Lucide React: Icon library for React applications. Icons are imported as components and styled using props and CSS classes.
+- Next.js Route Groups: Parenthesized folders such as (dashboard) organize routes and layouts without affecting URL paths.
+- Shared Layout: Common UI such as navigation and sidebars belongs in a shared layout rather than being repeated on every page.
