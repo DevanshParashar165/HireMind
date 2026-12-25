@@ -113,7 +113,7 @@ Development and build instructions will be expanded as the individual applicatio
 - [x] Initialize Git repository.
 - [x] Create monorepo directory structure.
 - [x] Configure pnpm workspace.
-- [ ] Initialize Next.js frontend.
+- [x] Initialize Next.js frontend.
 - [ ] Initialize TypeScript backend.
 - [ ] Configure shared packages.
 - [ ] Implement authentication and user management.
