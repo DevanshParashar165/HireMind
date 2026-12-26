@@ -30,11 +30,11 @@ export default function Sidebar() {
         href="/jobs/recommended"
         className="flex h-[76px] items-center gap-3 border-b border-[var(--border)] px-6"
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-[var(--primary)]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
           <BrainCircuit size={25} />
         </div>
 
-        <span className="text-xl font-bold tracking-tight">
+        <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">
           Hire<span className="text-[var(--primary)]">Mind</span>
         </span>
       </Link>
@@ -55,10 +55,10 @@ export default function Sidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+                    className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-sm transition ${
                       active
-                        ? "border border-indigo-400/20 bg-indigo-500/15 text-indigo-300"
-                        : "text-slate-400 hover:bg-white/5 hover:text-white"
+                        ? "border-[var(--primary)]/20 bg-[var(--primary-soft)] text-[var(--primary)]"
+                        : "border-transparent text-[var(--foreground-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
                     }`}
                   >
                     <Icon size={18} />
@@ -77,7 +77,7 @@ export default function Sidebar() {
 
           <Link
             href="/assistant"
-            className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white"
+            className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
           >
             <Sparkles size={18} />
             AI Career Assistant
@@ -88,22 +88,24 @@ export default function Sidebar() {
       <div className="border-t border-[var(--border)] p-4">
         <Link
           href="/settings"
-          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400 hover:bg-white/5 hover:text-white"
+          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
         >
           <Settings size={18} />
           Settings
         </Link>
 
-        <div className="mt-3 flex items-center gap-3 rounded-lg bg-white/[0.03] p-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300">
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] p-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)]">
             <UserRound size={18} />
           </div>
 
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-white">
+            <p className="truncate text-sm font-medium text-[var(--foreground)]">
               Your Profile
             </p>
-            <p className="text-xs text-slate-500">Candidate account</p>
+            <p className="text-xs text-[var(--muted)]">
+              Candidate account
+            </p>
           </div>
         </div>
       </div>

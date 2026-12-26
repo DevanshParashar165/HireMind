@@ -87,3 +87,5 @@
 - **Layouts:** Persistent wrapper UI (`layout.tsx`) that stays mounted across route changes—the root layout loads Geist fonts and global CSS, while `(dashboard)/layout.tsx` wraps pages in `DashboardShell`.
 - **Server Components:** The default Next.js App Router rendering model used for `RootLayout`, `DashboardLayout`, `Sidebar`, `Topbar`, and `RecommendedJobsPage`, keeping client bundles lean until a component needs `"use client"` interactivity.
 - **Component Composition:** Assembling focused, reusable UI pieces—`DashboardShell` composes `Sidebar` and `Topbar` around `{children}` so pages and future job cards plug in without rewriting the shell.
+
+**Data Modeling:** Define TypeScript types for domain entities such as Job. Keeping data models separate from UI components improves reusability, type safety and future API integration.

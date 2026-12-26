@@ -7,7 +7,7 @@ export default function RecommendedJobsPage() {
           Your career opportunities
         </p>
 
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--foreground)] md:text-3xl">
           Recommended Jobs
         </h1>
 
@@ -18,11 +18,11 @@ export default function RecommendedJobsPage() {
 
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8">
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <div className="mb-4 rounded-2xl bg-indigo-500/10 p-4 text-indigo-300">
+          <div className="mb-4 rounded-2xl bg-[var(--primary-soft)] p-4 text-[var(--primary)]">
             <span className="text-3xl">✦</span>
           </div>
 
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">
             Your next opportunity starts here
           </h2>
 
