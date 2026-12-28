@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   Bookmark,
@@ -53,11 +54,10 @@ export default function JobCard({ job }: JobCardProps) {
           onClick={() => setIsSaved((previous) => !previous)}
           aria-label={isSaved ? "Remove saved job" : "Save job"}
           aria-pressed={isSaved}
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
-            isSaved
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${isSaved
               ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]"
               : "border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-          }`}
+            }`}
         >
           <Bookmark size={17} fill={isSaved ? "currentColor" : "none"} />
         </button>
@@ -175,12 +175,12 @@ export default function JobCard({ job }: JobCardProps) {
           {isSaved ? "Saved to your jobs" : "Recommended for your profile"}
         </span>
 
-        <button
-          type="button"
-          className="w-full rounded-lg bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
+        <Link
+          href={`/jobs/${job.id}`}
+          className="w-full rounded-lg bg-[var(--primary)] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
         >
           View job details
-        </button>
+        </Link>
       </div>
     </article>
   );

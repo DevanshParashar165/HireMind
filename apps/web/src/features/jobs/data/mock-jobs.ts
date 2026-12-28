@@ -17,6 +17,26 @@ export const mockJobs: Job[] = [
     missingSkills: ["Redis", "Docker"],
     description:
       "Build scalable backend services, develop REST APIs and collaborate with frontend engineers.",
+
+    responsibilities: [
+      "Design and develop scalable backend APIs.",
+      "Build and maintain RESTful services.",
+      "Collaborate with frontend and product teams.",
+      "Write maintainable and testable code.",
+    ],
+
+    requirements: [
+      "Strong understanding of JavaScript and TypeScript.",
+      "Knowledge of Node.js and Express.",
+      "Understanding of databases and REST APIs.",
+      "Good problem-solving skills.",
+    ],
+
+    requiredSkills: ["Node.js", "TypeScript", "MongoDB", "REST APIs"],
+    preferredSkills: ["Redis", "Docker", "AWS"],
+
+    source: "Company Careers",
+    sourceUrl: "https://example.com/jobs/job-001",
   },
   {
     id: "job-002",
@@ -34,39 +54,25 @@ export const mockJobs: Job[] = [
     missingSkills: ["Next.js", "AWS"],
     description:
       "Work on modern full-stack applications and contribute to product development.",
-  },
-  {
-    id: "job-003",
-    title: "AI Engineer Intern",
-    company: "NeuralWorks",
-    companyInitials: "NW",
-    location: "Remote, India",
-    workMode: "Remote",
-    experience: "Fresher",
-    salary: "₹20–30k/month",
-    employmentType: "Internship",
-    postedAt: "3 days ago",
-    matchScore: 81,
-    matchedSkills: ["Python", "LLMs", "LangChain"],
-    missingSkills: ["RAG", "Vector Databases"],
-    description:
-      "Develop LLM-powered applications and experiment with AI workflows and integrations.",
-  },
-  {
-    id: "job-004",
-    title: "Software Development Engineer",
-    company: "CloudStack",
-    companyInitials: "CS",
-    location: "Gurugram, India",
-    workMode: "Hybrid",
-    experience: "0–2 years",
-    salary: "₹6–9 LPA",
-    employmentType: "Full-time",
-    postedAt: "5 days ago",
-    matchScore: 76,
-    matchedSkills: ["C++", "DSA", "SQL"],
-    missingSkills: ["System Design", "AWS", "Docker"],
-    description:
-      "Build reliable software systems and solve engineering problems at scale.",
+
+    responsibilities: [
+      "Develop responsive frontend applications.",
+      "Build backend APIs and integrations.",
+      "Work with databases and application architecture.",
+      "Collaborate with engineering teams.",
+    ],
+
+    requirements: [
+      "Knowledge of React and JavaScript.",
+      "Understanding of Node.js.",
+      "Experience with MongoDB or SQL databases.",
+      "Familiarity with Git and development workflows.",
+    ],
+
+    requiredSkills: ["React", "JavaScript", "Node.js", "MongoDB"],
+    preferredSkills: ["Next.js", "AWS", "TypeScript"],
+
+    source: "Company Careers",
+    sourceUrl: "https://example.com/jobs/job-002",
   },
 ];

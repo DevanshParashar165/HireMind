@@ -275,3 +275,125 @@ In HireMind:
 - **Memoization with `useMemo`** avoids repeating filtering and sorting calculations when their dependencies have not changed.
 
 Together, these techniques improve the responsiveness and efficiency of the job discovery interface while keeping the frontend implementation maintainable.
+
+## TypeScript Object Types and Structured Job Data
+
+### 1. Extending TypeScript Object Types
+
+TypeScript allows existing object types to be extended using the `extends` keyword. This helps create reusable and maintainable data models without duplicating common properties.
+
+For example, HireMind can define a base job type and extend it when additional information is required.
+
+```ts
+type BaseJob = {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+};
+
+type Job = BaseJob & {
+  salary?: string;
+  requiredSkills: string[];
+  preferredSkills: string[];
+  postedAt: string;
+};
+```
+
+Alternatively, interfaces support inheritance using `extends`:
+
+```ts
+interface BaseJob {
+  id: string;
+  title: string;
+  company: string;
+}
+
+interface Job extends BaseJob {
+  requiredSkills: string[];
+  preferredSkills: string[];
+}
+```
+
+**Benefits:**
+- Promotes code reusability.
+- Avoids unnecessary type duplication.
+- Improves maintainability.
+- Provides consistent data structures across components and services.
+
+### 2. Required Skills vs Preferred Skills
+
+HireMind distinguishes between required and preferred skills when representing job requirements.
+
+- **Required Skills:** Essential technical skills or qualifications that a candidate is expected to possess for a particular position.
+- **Preferred Skills:** Additional skills that provide an advantage but are not mandatory.
+
+Example:
+
+```ts
+const job = {
+  title: "Backend Developer",
+  requiredSkills: ["Node.js", "TypeScript", "PostgreSQL"],
+  preferredSkills: ["Docker", "AWS", "Redis"],
+};
+```
+
+This distinction helps HireMind develop more meaningful job-matching and recommendation logic.
+
+For example:
+- Required skills can contribute more heavily to a candidate's compatibility score.
+- Preferred skills can provide additional matching points.
+- Missing preferred skills should not automatically disqualify a candidate.
+
+### 3. Why Structured Job Data Is Better Than Hardcoded UI Content
+
+Hardcoding job information directly inside UI components creates maintenance and scalability problems.
+
+Instead, HireMind uses structured job data represented through TypeScript types and reusable data objects.
+
+**Hardcoded UI approach:**
+
+```tsx
+<div>
+  <h2>Backend Developer</h2>
+  <p>TechNova</p>
+  <p>Location: Remote</p>
+</div>
+```
+
+**Structured data approach:**
+
+```ts
+const job: Job = {
+  id: "job-001",
+  title: "Backend Developer",
+  company: "TechNova",
+  location: "Remote",
+  requiredSkills: ["Node.js", "TypeScript"],
+  preferredSkills: ["AWS", "Docker"],
+  postedAt: "2026-12-28",
+};
+```
+
+The UI can then dynamically render job information:
+
+```tsx
+<div>
+  <h2>{job.title}</h2>
+  <p>{job.company}</p>
+  <p>Location: {job.location}</p>
+</div>
+```
+
+**Advantages of structured job data:**
+
+- **Separation of Concerns:** Data management remains separate from UI presentation.
+- **Reusability:** The same job data can be used across multiple components.
+- **Dynamic Rendering:** Job cards can be generated using `.map()`.
+- **Filtering and Sorting:** Structured properties make searching and organizing jobs easier.
+- **Type Safety:** TypeScript helps identify missing or incorrectly typed properties.
+- **Scalability:** Mock data can eventually be replaced with API responses without redesigning the UI components.
+
+### Summary
+
+HireMind uses structured TypeScript models to maintain consistency across job-related features. Extending object types improves reusability, separating required and preferred skills supports intelligent job matching, and structured data makes the frontend dynamic, maintainable, and ready for backend integration.
