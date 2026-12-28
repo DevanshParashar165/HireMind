@@ -89,3 +89,189 @@
 - **Component Composition:** Assembling focused, reusable UI pieces—`DashboardShell` composes `Sidebar` and `Topbar` around `{children}` so pages and future job cards plug in without rewriting the shell.
 
 **Data Modeling:** Define TypeScript types for domain entities such as Job. Keeping data models separate from UI components improves reusability, type safety and future API integration.
+
+## Client-Side Filtering, Sorting, and Memoization with `useMemo`
+
+HireMind uses client-side filtering and sorting to help users efficiently explore job listings without making additional API requests for every interaction. React's `useMemo` hook is used to optimize expensive calculations and avoid unnecessary recalculations.
+
+### 1. Client-Side Filtering
+
+Client-side filtering is the process of displaying only the records that satisfy specific conditions using data already available in the browser.
+
+In HireMind, users can filter job listings based on attributes such as:
+
+- Job title
+- Company name
+- Employment type
+- Work mode (Remote, Hybrid, On-site)
+- Job location
+- Required skills
+
+**How it works:**
+
+1. Job listings are fetched from the backend and stored in React state.
+2. Users select filters or enter search keywords.
+3. The application iterates through the available job listings.
+4. Each job is checked against the selected filtering conditions.
+5. Only matching jobs are displayed in the UI.
+
+**Example:**
+
+```tsx
+const filteredJobs = jobs.filter((job) => {
+  const matchesSearch =
+    job.title.toLowerCase().includes(search.toLowerCase()) ||
+    job.company.toLowerCase().includes(search.toLowerCase());
+
+  const matchesLocation =
+    location === "All" || job.location === location;
+
+  return matchesSearch && matchesLocation;
+});
+```
+
+**Advantages:**
+- Faster interactions for relatively small datasets.
+- No additional API request for every filter change.
+- Reduced backend workload.
+- Better user experience through immediate updates.
+
+**Limitation:** Client-side filtering requires the relevant dataset to be available in the browser. For very large datasets, server-side filtering and pagination are generally more efficient.
+
+### 2. Client-Side Sorting
+
+Sorting arranges job listings according to a particular attribute or ordering rule.
+
+In HireMind, sorting can be used to organize jobs based on:
+
+- Recently posted jobs.
+- Salary (highest to lowest or lowest to highest).
+- Job title (alphabetical order).
+- Relevance or matching score.
+
+**Example:**
+
+```tsx
+const sortedJobs = [...filteredJobs].sort((a, b) => {
+  return new Date(b.postedAt).getTime() -
+         new Date(a.postedAt).getTime();
+});
+```
+
+Here:
+
+- `filter()` creates a new array containing matching jobs.
+- `[...filteredJobs]` creates a shallow copy before sorting.
+- `sort()` arranges the copied array.
+- The comparison function determines the sorting order.
+
+**Why create a copy before sorting?**
+
+JavaScript's `sort()` method mutates the original array. Directly sorting React state can cause unintended side effects. Creating a copy ensures that the original state remains unchanged.
+
+### 3. Memoization with React's `useMemo`
+
+Memoization is an optimization technique in which the result of a calculation is cached and reused until its dependencies change.
+
+React provides the `useMemo` hook to memoize the results of expensive calculations.
+
+**Syntax:**
+
+```tsx
+const cachedValue = useMemo(() => {
+  return calculateSomething();
+}, [dependency1, dependency2]);
+```
+
+**How `useMemo` works:**
+
+1. React executes the calculation function during rendering.
+2. It stores the calculated result.
+3. On subsequent renders, React checks whether the dependencies have changed.
+4. If dependencies remain unchanged, React returns the previously cached result.
+5. If any dependency changes, React executes the calculation again and updates the cached result.
+
+### 4. Combining Filtering, Sorting, and `useMemo`
+
+HireMind can combine filtering and sorting into a single memoized computation.
+
+```tsx
+const visibleJobs = useMemo(() => {
+  const filtered = jobs.filter((job) => {
+    const matchesSearch =
+      job.title.toLowerCase().includes(search.toLowerCase()) ||
+      job.company.toLowerCase().includes(search.toLowerCase());
+
+    const matchesLocation =
+      location === "All" || job.location === location;
+
+    return matchesSearch && matchesLocation;
+  });
+
+  return filtered.sort((a, b) => {
+    if (sortBy === "newest") {
+      return (
+        new Date(b.postedAt).getTime() -
+        new Date(a.postedAt).getTime()
+      );
+    }
+
+    if (sortBy === "oldest") {
+      return (
+        new Date(a.postedAt).getTime() -
+        new Date(b.postedAt).getTime()
+      );
+    }
+
+    return 0;
+  });
+}, [jobs, search, location, sortBy]);
+```
+
+**Why use `useMemo` here?**
+
+- Filtering and sorting can involve multiple iterations over the job dataset.
+- These calculations do not need to run when unrelated component state changes.
+- The result is recalculated only when `jobs`, `search`, `location`, or `sortBy` changes.
+- This can reduce unnecessary computation during component re-renders.
+
+### 5. `useMemo` vs `useCallback` vs `React.memo`
+
+| Feature | Purpose |
+|---|---|
+| `useMemo` | Memoizes a calculated value. |
+| `useCallback` | Memoizes a function reference. |
+| `React.memo` | Prevents unnecessary re-rendering of a component when its props have not changed (using shallow comparison by default). |
+
+Example:
+
+```tsx
+const totalJobs = useMemo(() => jobs.length, [jobs]);
+
+const handleSearch = useCallback((value: string) => {
+  setSearch(value);
+}, []);
+
+const JobCard = React.memo(function JobCard({ job }) {
+  return <div>{job.title}</div>;
+});
+```
+
+### 6. Important Considerations
+
+- `useMemo` is a performance optimization, not a requirement for correctness.
+- Avoid using it for simple calculations that are inexpensive.
+- Dependencies must include every reactive value used inside the calculation.
+- Avoid mutating state or existing arrays inside memoized calculations.
+- Memoization has its own memory and comparison overhead.
+- React may discard memoized values in certain situations, so application correctness must never depend on the cache.
+
+### Summary
+
+In HireMind:
+
+- **Filtering** helps users find jobs matching their requirements.
+- **Sorting** organizes matching jobs according to selected criteria.
+- **Memoization with `useMemo`** avoids repeating filtering and sorting calculations when their dependencies have not changed.
+
+Together, these techniques improve the responsiveness and efficiency of the job discovery interface while keeping the frontend implementation maintainable.
