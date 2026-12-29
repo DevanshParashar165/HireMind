@@ -430,3 +430,104 @@ const sortedJobs = [...jobs].sort(
 
 
 **Feature-specific presentation**: Multiple pages can consume the same domain entity (Job) while using different presentation components. Recommended Jobs emphasizes personalized match analysis; Explore Jobs emphasizes job discovery. This separates data models from UI concerns and avoids forcing one component to serve unrelated user intents.
+
+# Learning Notes: Keyword-Based Classification and Combined Filtering
+
+## 1. Keyword-Based Classification
+
+Keyword-based classification is a technique used to categorize job listings by checking whether their text contains specific keywords.
+
+For example, a job can be classified as a frontend, backend, or full-stack position based on keywords found in its title, description, or required skills.
+
+**Example:**
+
+```javascript
+const frontendKeywords = ["React", "HTML", "CSS", "JavaScript"];
+
+const isFrontend = frontendKeywords.some(keyword =>
+  job.title.toLowerCase().includes(keyword.toLowerCase()) ||
+  job.description.toLowerCase().includes(keyword.toLowerCase())
+);
+```
+
+This approach helps identify relevant job categories without requiring every job listing to have a predefined category.
+
+## 2. JavaScript `some()` Method
+
+The `some()` method checks whether at least one element in an array satisfies a given condition.
+
+It returns:
+- `true` if at least one element matches the condition.
+- `false` if none of the elements match.
+
+**Example:**
+
+```javascript
+const skills = ["React", "Node.js", "MongoDB"];
+
+const hasReact = skills.some(skill =>
+  skill === "React"
+);
+
+console.log(hasReact); // true
+```
+
+In job filtering, `some()` is particularly useful when checking whether a job matches at least one selected keyword or skill.
+
+It avoids writing multiple conditions manually and makes filtering logic more readable.
+
+## 3. Combined Filtering
+
+Combined filtering means applying multiple filter conditions together to narrow down job listings.
+
+For example, users may want to filter jobs based on:
+- Job title or keyword.
+- Required experience.
+- Location.
+- Employment type.
+- Salary range.
+- Job category.
+
+JavaScript's `filter()` method can combine these conditions using logical operators.
+
+**Example:**
+
+```javascript
+const filteredJobs = jobs.filter(job => {
+  const matchesKeyword =
+    job.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchesExperience =
+    selectedExperience === "All" ||
+    job.experience === selectedExperience;
+
+  const matchesCategory =
+    selectedCategory === "All" ||
+    selectedKeywords.some(keyword =>
+      job.title.toLowerCase().includes(keyword.toLowerCase())
+    );
+
+  return (
+    matchesKeyword &&
+    matchesExperience &&
+    matchesCategory
+  );
+});
+```
+
+Here:
+- `&&` ensures that all filter conditions must be satisfied.
+- `some()` checks whether at least one selected keyword matches.
+- `filter()` returns only the jobs that satisfy the combined conditions.
+
+## 4. Key Learnings
+
+- Keyword-based classification helps categorize jobs dynamically.
+- `some()` is useful when checking whether at least one condition matches.
+- `filter()` allows multiple conditions to be combined into a single filtering operation.
+- Logical operators such as `&&` and `||` help control filtering behavior.
+- Combining these concepts makes job searching more flexible and user-friendly.
+
+## Conclusion
+
+Keyword-based classification, the `some()` method, and combined filtering work together to create a flexible job discovery system. These concepts help users find relevant opportunities based on multiple criteria while keeping the filtering logic clean, reusable, and maintainable.

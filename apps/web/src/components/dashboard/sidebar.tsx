@@ -1,5 +1,9 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import {
   BrainCircuit,
   BriefcaseBusiness,
@@ -48,6 +52,8 @@ export default function Sidebar({
   isMobileMenuOpen,
   onNavigate,
 }: SidebarProps) {
+  const pathname = usePathname();
+
   return (
     <aside
       id="dashboard-sidebar"
@@ -81,13 +87,14 @@ export default function Sidebar({
             <nav className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = item.name === "Recommended";
+                const active = pathname === item.href;
 
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
                     className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-sm transition ${
                       active
                         ? "border-[var(--primary)]/20 bg-[var(--primary-soft)] text-[var(--primary)]"
@@ -112,7 +119,12 @@ export default function Sidebar({
           <Link
             href="/assistant"
             onClick={onNavigate}
-            className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+            aria-current={pathname === "/assistant" ? "page" : undefined}
+            className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+              pathname === "/assistant"
+                ? "bg-[var(--primary-soft)] text-[var(--primary)]"
+                : "text-[var(--foreground-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+            }`}
           >
             <Sparkles size={18} />
             AI Career Assistant
@@ -125,7 +137,12 @@ export default function Sidebar({
         <Link
           href="/settings"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[var(--foreground-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+          aria-current={pathname === "/settings" ? "page" : undefined}
+          className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+            pathname === "/settings"
+              ? "bg-[var(--primary-soft)] text-[var(--primary)]"
+              : "text-[var(--foreground-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+          }`}
         >
           <Settings size={18} />
           Settings
