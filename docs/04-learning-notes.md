@@ -397,3 +397,36 @@ The UI can then dynamically render job information:
 ### Summary
 
 HireMind uses structured TypeScript models to maintain consistency across job-related features. Extending object types improves reusability, separating required and preferred skills supports intelligent job matching, and structured data makes the frontend dynamic, maintainable, and ready for backend integration.
+
+
+## Job Filtering and Sorting
+
+### 1. Experience-Based Filtering
+Implemented an experience filter that allows users to find jobs based on the required years of experience. Users can select a specific experience level, and the job listings are dynamically filtered to display only positions matching their selection.
+
+### 2. Unique Filter Options Using `Set`
+Used JavaScript's built-in `Set` object to generate unique filter options from the available job data. This prevents duplicate values from appearing in filter dropdowns and ensures a clean, user-friendly filtering experience.
+
+**Example:**
+```javascript
+const uniqueExperiences = [
+  ...new Set(jobs.map(job => job.experience))
+];
+```
+
+### 3. Sorting Based on Posting Age
+Implemented sorting functionality based on the job posting date. Jobs are arranged according to how recently they were posted, with the newest listings displayed first and older listings appearing afterward.
+
+This helps users quickly discover the latest job opportunities.
+
+**Example:**
+```javascript
+const sortedJobs = [...jobs].sort(
+  (a, b) => new Date(b.postedDate) - new Date(a.postedDate)
+);
+```
+
+**Note:** The sorting creates a copy of the original job array to avoid modifying the existing data.
+
+
+**Feature-specific presentation**: Multiple pages can consume the same domain entity (Job) while using different presentation components. Recommended Jobs emphasizes personalized match analysis; Explore Jobs emphasizes job discovery. This separates data models from UI concerns and avoids forcing one component to serve unrelated user intents.
