@@ -159,6 +159,9 @@ const categoryKeywords: Record<Exclude<RoleCategory, "all">, string[]> = {
 // ---------------------------------------------
 
 export default function ExploreJobsPage() {
+const [location, setLocation] = useState("All");
+const [minSalary, setMinSalary] = useState("");
+const [maxSalary, setMaxSalary] = useState("");
   const [search, setSearch] = useState("");
   const [workMode, setWorkMode] = useState("All");
   const [employmentType, setEmploymentType] = useState("All");
@@ -172,6 +175,15 @@ export default function ExploreJobsPage() {
   const experienceOptions = Array.from(
     new Set(mockJobs.map((job) => job.experience))
   );
+
+  const locationOptions = Array.from(
+  new Set(mockJobs.map((job) => job.location))
+).sort();
+
+const invalidSalaryRange =
+  minSalary !== "" &&
+  maxSalary !== "" &&
+  Number(minSalary) > Number(maxSalary);
 
   // ---------------------------------------------
   // Search, filter and sort jobs
@@ -216,13 +228,36 @@ export default function ExploreJobsPage() {
       const matchesExperience =
         experience === "All" || job.experience === experience;
 
+        // Location filter
+const matchesLocation =
+  location === "All" || job.location === location;
+
+// Salary range filter
+const salaryRange = getSalaryRange(job.salary);
+
+const hasSalaryFilter =
+  minSalary !== "" || maxSalary !== "";
+
+const matchesSalary =
+  !invalidSalaryRange &&
+  (
+    !hasSalaryFilter ||
+    (
+      salaryRange !== null &&
+      (minSalary === "" || salaryRange.max >= Number(minSalary)) &&
+      (maxSalary === "" || salaryRange.min <= Number(maxSalary))
+    )
+  );
+
       return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesWorkMode &&
-        matchesEmployment &&
-        matchesExperience
-      );
+  matchesSearch &&
+  matchesCategory &&
+  matchesWorkMode &&
+  matchesEmployment &&
+  matchesExperience &&
+  matchesLocation &&
+  matchesSalary
+);
     });
 
     // Sorting
@@ -265,6 +300,9 @@ export default function ExploreJobsPage() {
     employmentType,
     experience,
     sortBy,
+    location,
+    minSalary,
+    maxSalary
   ]);
 
   // ---------------------------------------------
@@ -278,6 +316,9 @@ export default function ExploreJobsPage() {
     setEmploymentType("All");
     setExperience("All");
     setSortBy("newest");
+    setLocation("All");
+setMinSalary("");
+setMaxSalary("");
   };
 
   const hasActiveFilters =
@@ -286,7 +327,10 @@ export default function ExploreJobsPage() {
     workMode !== "All" ||
     employmentType !== "All" ||
     experience !== "All" ||
-    sortBy !== "newest";
+    sortBy !== "newest" ||
+    location !== "All" ||
+minSalary !== "" ||
+maxSalary !== ""
 
   // ---------------------------------------------
   // UI
@@ -357,6 +401,71 @@ export default function ExploreJobsPage() {
           <h2 className="text-sm font-semibold text-[var(--foreground)]">
             Search and filter jobs
           </h2>
+          {/* Location and salary filters */}
+<div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+  {/* Location */}
+  <div>
+    <label
+      htmlFor="explore-location"
+      className="mb-2 block text-xs font-medium text-[var(--muted)]"
+    >
+      Location
+    </label>
+
+    <select
+      id="explore-location"
+      value={location}
+      onChange={(event) => setLocation(event.target.value)}
+      className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+    >
+      <option value="All">All locations</option>
+
+      {locationOptions.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  {/* Salary range */}
+  <div>
+    <label className="mb-2 block text-xs font-medium text-[var(--muted)]">
+      Salary range (LPA)
+    </label>
+
+    <div className="grid grid-cols-2 gap-3">
+      <input
+        type="number"
+        min="0"
+        step="0.5"
+        value={minSalary}
+        onChange={(event) => setMinSalary(event.target.value)}
+        placeholder="Min salary"
+        aria-label="Minimum salary in LPA"
+        className="h-10 min-w-0 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--primary)]"
+      />
+
+      <input
+        type="number"
+        min="0"
+        step="0.5"
+        value={maxSalary}
+        onChange={(event) => setMaxSalary(event.target.value)}
+        placeholder="Max salary"
+        aria-label="Maximum salary in LPA"
+        className="h-10 min-w-0 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--primary)]"
+      />
+    </div>
+  </div>
+</div>
+
+{invalidSalaryRange && (
+  <p className="mt-2 text-xs text-[var(--danger)]">
+    Minimum salary cannot be greater than maximum salary.
+  </p>
+)}
         </div>
 
         {/* Search input */}
