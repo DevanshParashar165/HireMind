@@ -531,3 +531,118 @@ Here:
 ## Conclusion
 
 Keyword-based classification, the `some()` method, and combined filtering work together to create a flexible job discovery system. These concepts help users find relevant opportunities based on multiple criteria while keeping the filtering logic clean, reusable, and maintainable.
+
+# Learning Notes: Dynamic Filter Options, Controlled Inputs, and Salary-Range Intersection
+
+## 1. Dynamic Filter Options
+
+Dynamic filter options are generated automatically from the available job data instead of being manually hardcoded.
+
+For example, job listings may contain different locations, experience levels, employment types, and companies. We can extract unique values from the dataset and use them to populate filter dropdowns.
+
+**Example:**
+
+```javascript
+const locations = [
+  ...new Set(jobs.map(job => job.location))
+];
+
+const experiences = [
+  ...new Set(jobs.map(job => job.experience))
+];
+```
+
+**Benefits:**
+- Automatically updates filter options when job data changes.
+- Prevents duplicate options using `Set`.
+- Reduces hardcoded values.
+- Makes the filtering system easier to maintain.
+
+## 2. Controlled Inputs in React
+
+Controlled inputs are form elements whose values are managed by React state.
+
+Instead of allowing an input to manage its own value, React controls it through the `value` and `onChange` properties.
+
+**Example:**
+
+```jsx
+const [location, setLocation] = useState("All");
+
+<select
+  value={location}
+  onChange={(e) => setLocation(e.target.value)}
+>
+  <option value="All">All Locations</option>
+  {locations.map((item) => (
+    <option key={item} value={item}>
+      {item}
+    </option>
+  ))}
+</select>
+```
+
+Whenever the user selects a different location, the state updates and React re-renders the component.
+
+**Benefits:**
+- Keeps input values synchronized with React state.
+- Makes filtering predictable.
+- Allows multiple filters to work together.
+- Provides better control over form behavior.
+
+## 3. Salary-Range Intersection
+
+Salary-range intersection is used to determine whether a job's salary range overlaps with the salary range selected by the user.
+
+A job may have a minimum and maximum salary, while the user selects their preferred minimum and maximum salary.
+
+To check whether the two ranges overlap, we compare their boundaries.
+
+**Formula:**
+
+```javascript
+const hasSalaryOverlap =
+  jobMinSalary <= selectedMaxSalary &&
+  jobMaxSalary >= selectedMinSalary;
+```
+
+This condition checks whether the job's salary range intersects with the user's selected salary range.
+
+**Example:**
+
+Suppose:
+
+- Job salary range: ₹4 LPA – ₹8 LPA
+- Selected salary range: ₹6 LPA – ₹10 LPA
+
+The ranges overlap between ₹6 LPA and ₹8 LPA, so the job matches the selected salary filter.
+
+**JavaScript Example:**
+
+```javascript
+const matchesSalary = (job, min, max) => {
+  return (
+    job.minSalary <= max &&
+    job.maxSalary >= min
+  );
+};
+```
+
+**Benefits:**
+- Finds jobs with partially overlapping salary ranges.
+- Avoids excluding relevant opportunities.
+- Provides more flexible salary filtering.
+- Helps users discover jobs within their preferred compensation range.
+
+## 4. Key Learnings
+
+- Dynamic filter options eliminate manually maintained dropdown values.
+- JavaScript `Set` helps generate unique filter options.
+- Controlled inputs keep form values synchronized with React state.
+- React's `useState` manages user-selected filter values.
+- Salary-range intersection identifies jobs whose salary ranges overlap with user preferences.
+- Combining these concepts creates a flexible and maintainable job filtering system.
+
+## Conclusion
+
+Dynamic filter options, controlled inputs, and salary-range intersection improve the overall job-search experience. Together, they make filtering more interactive, accurate, and adaptable to changing job data and user preferences.
